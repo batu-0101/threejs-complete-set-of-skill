@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Water Optics | Three.js WebGPU Skill</title>
+<meta name="description" content="Solve bounded and coastal water in Three.js WebGPU/TSL. Use for parametric waves, local heightfields, bathymetric wave transport, wet/dry shallow water…" />
+<meta name="author" content="Three.js WebGPU Skill Pack contributors" />
+<link rel="canonical" href="https://threejs-skills.com/skills/threejs-water-optics.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c10" />
+<meta name="skill-pack-build-revision" content="sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f" />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="manifest" href="../site.webmanifest" />
+<link rel="alternate" type="text/plain" href="https://threejs-skills.com/llms.txt" title="LLM-readable skill catalog" />
+<link rel="alternate" type="application/json" href="https://threejs-skills.com/skills.json" title="Machine-readable skill catalog" />
+
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Three.js WebGPU Skill Pack" />
+<meta property="og:title" content="Water Optics | Three.js WebGPU Skill" />
+<meta property="og:description" content="Solve bounded and coastal water in Three.js WebGPU/TSL. Use for parametric waves, local heightfields, bathymetric wave transport, wet/dry shallow water…" />
+<meta property="og:url" content="https://threejs-skills.com/skills/threejs-water-optics.html" />
+<meta property="article:modified_time" content="2026-07-16T19:46:25+03:00" />
+<meta property="article:published_time" content="2026-07-04T23:30:21+03:00" />
+<meta property="article:section" content="Worlds and Environments" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Water Optics | Three.js WebGPU Skill" />
+<meta name="twitter:description" content="Solve bounded and coastal water in Three.js WebGPU/TSL. Use for parametric waves, local heightfields, bathymetric wave transport, wet/dry shallow water…" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://threejs-skills.com/#publisher",
+   "name": "Three.js WebGPU Skill Pack contributors",
+   "url": "https://threejs-skills.com/",
+   "sameAs": "https://github.com/linegel/threejs-complete-set-of-skill",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://threejs-skills.com/icon-512.png",
+    "contentUrl": "https://threejs-skills.com/icon-512.png",
+    "width": 512,
+    "height": 512
+   }
+  },
+  {
+   "@type": [
+    "Article",
+    "TechArticle"
+   ],
+   "@id": "https://threejs-skills.com/skills/threejs-water-optics.html#article",
+   "headline": "Water Optics",
+   "description": "Solve bounded and coastal water in Three.js WebGPU/TSL. Use for parametric waves, local heightfields, bathymetric wave transport, wet/dry shallow water, two-way body coupling, external free-surface presentation, or water optics and offshore handoffs.",
+   "url": "https://threejs-skills.com/skills/threejs-water-optics.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://threejs-skills.com/skills/threejs-water-optics.html"
+   },
+   "datePublished": "2026-07-04T23:30:21+03:00",
+   "dateModified": "2026-07-16T19:46:25+03:00",
+   "author": {
+    "@id": "https://threejs-skills.com/#publisher"
+   },
+   "publisher": {
+    "@id": "https://threejs-skills.com/#publisher"
+   },
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "@id": "https://threejs-skills.com/#software",
+    "name": "Three.js WebGPU Skill Pack",
+    "codeRepository": "https://github.com/linegel/threejs-complete-set-of-skill",
+    "url": "https://threejs-skills.com/"
+   },
+   "about": [
+    "Three.js",
+    "WebGPU",
+    "TSL",
+    "Water Optics"
+   ],
+   "articleSection": "Worlds and Environments"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skill Pack",
+     "item": "https://threejs-skills.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Worlds and Environments",
+     "item": "https://threejs-skills.com/#skills"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Water Optics",
+     "item": "https://threejs-skills.com/skills/threejs-water-optics.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<link rel="preload" href="/assets/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+
+@view-transition{navigation:auto}
+@font-face{font-family:'Evidence Sans';src:url('/assets/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Evidence Sans';src:url('/assets/vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'Evidence Sans';src:url('/assets/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Evidence Mono';src:url('/assets/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+:root{
+  --bg:#080a0e; --bg2:#0e1117; --bg3:#131821; --ink:#f0ede5; --dim:#aaa99f;
+  --amber:#ffb454; --cyan:#7fd4c1; --lime:#b6de82; --violet:#b7a2ff; --rose:#ff927a; --line:#242933;
+  --disp:'Evidence Sans',ui-sans-serif,sans-serif; --mono:'Evidence Mono',ui-monospace,monospace; --sans:'Evidence Sans',ui-sans-serif,sans-serif;
+  --shadow-card:0 0 0 1px rgba(255,255,255,.075),0 1px 2px rgba(0,0,0,.28),0 18px 55px rgba(0,0,0,.18);
+  --shadow-card-hover:0 0 0 1px rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.34),0 24px 70px rgba(0,0,0,.34);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+picture.responsive-preview{display:contents}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:var(--bg)}
+body{min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7}
+::selection{background:rgba(255,180,84,.26);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,pre[tabindex]:focus-visible,[role="region"]:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+main{display:block}
+.skip-link{position:fixed;z-index:100;left:16px;top:12px;translate:0 -160%;font-family:var(--mono);font-size:12px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:9px;transition-property:translate;transition-duration:160ms}
+.skip-link:focus{translate:0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.site-nav{position:sticky;z-index:50;top:0;background:rgba(8,10,14,.82);border-bottom:1px solid rgba(255,255,255,.075);backdrop-filter:blur(18px) saturate(1.15)}
+.site-nav>.wrap{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.site-nav .brand{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:0}
+.site-nav .links{display:flex;align-items:center;gap:4px 10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.site-nav .links a{min-height:44px;display:inline-flex;align-items:center;padding:0 7px;transition-property:color,scale;transition-duration:160ms}
+.site-nav .links a:hover{color:var(--amber)}
+.site-nav .links a:active{scale:.96}
+h1,h2,h3,h4{text-wrap:balance;font-family:var(--disp);font-weight:600;letter-spacing:0}
+p{text-wrap:pretty}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:14px}
+.section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
+.section>.wrap>p.sub{color:var(--dim);max-width:64ch;margin-bottom:44px}
+.kicker{font-family:var(--mono);color:var(--amber);font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:26px}
+pre{font-family:var(--mono);background:#06080b;box-shadow:0 0 0 1px rgba(255,255,255,.075),inset 2px 0 var(--amber);border-radius:12px;padding:14px 16px;overflow-x:auto;
+  font-size:13px;line-height:1.65;color:#d8d2c2;white-space:pre-wrap}
+code{font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{min-height:100%;background:linear-gradient(145deg,rgba(19,24,33,.96),rgba(12,15,21,.96));border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--shadow-card);transition-property:translate,scale,box-shadow;transition-duration:200ms;transition-timing-function:cubic-bezier(.2,0,0,1)}
+.card:hover{translate:0 -3px;box-shadow:var(--shadow-card-hover)}
+.card:active{translate:0 -1px;scale:.96}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-kind{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.card h3,.card h4{font-size:19px;font-weight:600}
+.card p{color:var(--dim);font-size:14.5px;line-height:1.62;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{font-family:var(--mono);margin-top:auto;padding-top:12px;font-size:12px;color:var(--cyan);border-top:1px dashed var(--line)}
+.status{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.status--accepted{color:var(--lime)}
+.status--pending{color:var(--amber)}
+.status--secondary{color:var(--dim)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+figure{height:100%;overflow:hidden;background:var(--bg2);border-radius:18px;box-shadow:var(--shadow-card);transition-property:translate,box-shadow;transition-duration:200ms;transition-timing-function:cubic-bezier(.2,0,0,1)}
+a:hover>figure{translate:0 -3px;box-shadow:var(--shadow-card-hover)}
+figure img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;filter:saturate(1.05);outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+.preview-media,.lab-card-media,.flagship-preview{position:relative;display:block;overflow:hidden;background:#090c11}
+.preview-media img,.lab-card-media img,.flagship-preview img,.card-preview{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+.media-caption{display:block;padding:8px 2px 0;font-family:var(--mono);font-size:12px;line-height:1.4;color:var(--dim)}
+.secondary-preview-status{display:grid;gap:5px;padding:14px 0;color:var(--dim);font-family:var(--mono);font-size:12px;line-height:1.4}
+.secondary-preview-status strong{color:var(--ink);font-family:var(--disp);font-size:16px}.secondary-preview-status code{color:var(--dim);font-size:12px}
+.primary-evidence-panel{display:grid;gap:5px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--dim)}
+.primary-evidence-panel[data-evidence-state="accepted"]{border-top-color:var(--lime)}
+.primary-evidence-panel strong{color:var(--ink);font-family:var(--disp);font-size:18px;line-height:1.2}.primary-evidence-panel code{color:var(--cyan);font-size:12px}.primary-evidence-label{color:var(--amber);font-size:12px;letter-spacing:.09em;text-transform:uppercase}.primary-evidence-panel[data-evidence-state="accepted"] .primary-evidence-label{color:var(--lime)}
+figcaption{padding:16px 18px;font-size:14.5px}
+figcaption strong{display:block;font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:0;margin-bottom:4px}
+figcaption span{display:block;margin-top:3px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:44px 0 60px;display:grid;grid-template-columns:minmax(260px,1.4fr) minmax(0,2fr);gap:36px 64px;color:var(--dim);font-size:14.5px}
+footer a{color:var(--amber)}
+footer a:hover{text-decoration:underline}
+footer code{color:var(--cyan);font-size:12px}
+.footer-summary{max-width:55ch}.footer-summary>span{display:block;margin-top:8px;font-size:13px}.footer-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.footer-group{display:grid;align-content:start;gap:8px}.footer-group strong{font:400 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}.footer-group a{min-height:40px;display:flex;align-items:center;color:var(--dim);font-size:13px;transition-property:color,scale;transition-duration:160ms}.footer-group a:hover{color:var(--amber);text-decoration:none}.footer-group a:active{scale:.96}
+.pathfinder{padding:clamp(52px,7vw,86px) 0;border-bottom:1px solid var(--line)}.pathfinder-head{display:grid;grid-template-columns:minmax(0,.7fr) minmax(320px,1.3fr);align-items:end;gap:28px 72px;margin-bottom:28px}.pathfinder-head h2{margin:0}.pathfinder-head p{max-width:58ch;color:var(--dim)}.pathfinder-rows{border-top:1px solid var(--line)}.pathfinder-row{display:grid;grid-template-columns:minmax(160px,.55fr) minmax(210px,.8fr) minmax(0,1.6fr);gap:20px 32px;align-items:center;min-height:94px;border-bottom:1px solid var(--line)}.pathfinder-stage{font:12px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--cyan)}.pathfinder-row>p{color:var(--dim);font-size:14px}.pathfinder-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 18px}.pathfinder-links a{min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--amber);font:12px/1.35 var(--mono);transition-property:color,scale;transition-duration:160ms}.pathfinder-links a:after{content:"→"}.pathfinder-links a:hover{color:var(--ink)}.pathfinder-links a:active{scale:.96}
+.content-hero{padding:clamp(54px,8vw,104px) 0 42px;border-bottom:1px solid var(--line)}.breadcrumbs{min-height:44px;display:flex;align-items:center;margin-bottom:28px;font:12px/1.4 var(--mono);color:var(--dim)}.breadcrumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none}.breadcrumbs li+li:before{content:"/";margin-right:6px;color:rgba(255,255,255,.3)}.breadcrumbs a{min-height:40px;display:inline-flex;align-items:center;transition-property:color,scale;transition-duration:160ms}.breadcrumbs a:hover{color:var(--amber)}.breadcrumbs a:active{scale:.96}.content-hero h1{max-width:17ch;font-size:clamp(40px,6vw,68px);font-weight:700;line-height:1.02;letter-spacing:-.02em}.content-lede{max-width:66ch;margin-top:22px;color:var(--dim);font-size:clamp(17px,2vw,20px)}.content-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:28px;font:12px/1.4 var(--mono);color:var(--cyan)}
+.content-answer{max-width:900px;margin-top:34px;padding:3px 0 3px 22px;border-left:2px solid var(--amber);font-size:clamp(19px,2.2vw,21px);line-height:1.62;color:var(--ink)}.content-shell{padding:clamp(46px,7vw,86px) 0}.content-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);align-items:start;gap:clamp(36px,6vw,76px)}.content-body{grid-column:1;grid-row:1;max-width:78ch;min-width:0}.content-body h2{margin:52px 0 16px;font-size:clamp(27px,3.5vw,39px);scroll-margin-top:112px}.content-body>h2:first-child{margin-top:0}.content-body h3{margin:34px 0 12px;font-size:21px;scroll-margin-top:112px}.content-body p,.content-body li{color:var(--dim);font-size:16px}.content-body p+p{margin-top:17px}.content-body ul,.content-body ol{margin:16px 0;padding-left:24px}.content-body li+li{margin-top:7px}.content-body a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(127,212,193,.35);text-underline-offset:3px}.content-body a:hover{color:var(--amber);text-decoration-color:currentColor}.content-body code:not(pre code){padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:#07090c;color:var(--cyan);font-size:.86em}.content-body pre{margin:20px 0;white-space:pre;tab-size:2}.content-table{max-width:100%;margin:22px 0;overflow-x:auto;border:1px solid var(--line);border-radius:12px}.content-table:focus-visible{outline:2px solid var(--amber);outline-offset:3px}.content-table table{width:100%;border-collapse:collapse;font-size:14px}.content-table th,.content-table td{min-width:150px;padding:11px 13px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top;color:var(--dim)}.content-table th{color:var(--ink);font-weight:600;background:var(--bg2)}.content-table tr:last-child td{border-bottom:0}.content-table th:last-child,.content-table td:last-child{border-right:0}
+.content-index{grid-column:2;grid-row:1;position:sticky;top:104px;max-height:calc(100vh - 128px);overflow-y:auto;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.content-index strong{display:block;margin-bottom:10px;font:12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}.content-index ol{list-style:none}.content-index a{min-height:40px;display:flex;align-items:center;padding:5px 0;color:var(--dim);font-size:13px;line-height:1.4;transition-property:color,translate,scale;transition-duration:160ms}.content-index a:hover{color:var(--amber);translate:3px 0}.content-index a:active{translate:1px 0;scale:.96}.content-proof{margin:54px 0 0}.content-proof figure{border-radius:16px}.content-proof img{width:100%;height:auto;max-height:650px;object-fit:cover;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}.content-proof figcaption{color:var(--dim);font:12px/1.55 var(--mono)}.content-proof figcaption a{color:var(--amber)}
+.content-layout--docs{grid-template-columns:minmax(190px,.6fr) minmax(0,2fr)}.content-layout--docs .content-index{grid-column:1}.content-layout--docs .content-body{grid-column:2;max-width:72ch}.docs-index a{padding-inline:10px;border-left:2px solid transparent}.docs-index a[aria-current="page"]{border-left-color:var(--amber);background:rgba(255,180,84,.06);color:var(--ink);font-weight:600}.docs-index-current{display:none}
+.content-facts,.content-faq-list,.content-related,.content-sources,.content-skills,.content-demos,.content-discovery,.faq-provenance{margin-top:54px;padding-top:22px;border-top:1px solid var(--line)}.content-facts h2,.content-faq-list h2,.content-related h2,.content-sources h2,.content-skills h2,.content-demos h2{font-size:24px}.content-ruled-list{list-style:none;border-top:1px solid var(--line)}.content-ruled-list li{border-bottom:1px solid var(--line)}.content-ruled-list a{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:9px 0;color:var(--dim);font-size:14px;transition-property:color,scale;transition-duration:160ms}.content-ruled-list a:after{content:"→";color:var(--amber)}.content-ruled-list a:hover{color:var(--ink)}.content-ruled-list a:active{scale:.96}.content-related .content-ruled-list a{display:grid;grid-template-columns:104px minmax(0,1fr) auto}.content-related-family{font:12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}.content-faq-item{padding:22px 0;border-bottom:1px solid var(--line)}.content-faq-item h3{margin:0;font-size:20px}.content-faq-item h3 a{color:var(--ink)}.content-faq-item p{margin-top:9px;color:var(--dim);font-size:15px}.faq-provenance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);padding:0}.faq-provenance div{padding:13px;background:var(--bg2)}.faq-provenance dt{font:12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.faq-provenance dd{margin-top:5px;font:12px/1.45 var(--mono);color:var(--cyan);overflow-wrap:anywhere}.content-discovery{display:flex;flex-wrap:wrap;gap:10px 22px;font:12px/1.5 var(--mono);color:var(--dim)}.content-discovery a{min-height:40px;display:inline-flex;align-items:center;color:var(--amber)}
+@media (max-width:760px){
+  .site-nav .wrap{padding-right:0}
+  .site-nav>.wrap{min-height:104px;display:grid;grid-template-columns:1fr;padding-top:14px;padding-bottom:10px;gap:4px}
+  .site-nav .brand{font-size:16px}
+  .site-nav .links{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:rgba(255,180,84,.45) transparent;padding:0 20px 4px 0}
+  .site-nav .links::-webkit-scrollbar{height:3px}.site-nav .links::-webkit-scrollbar-thumb{background:rgba(255,180,84,.45);border-radius:99px}
+  .site-nav .links a{flex:0 0 auto}
+  .grid,.gallery{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}.footer-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){.pathfinder-head,.content-layout{grid-template-columns:1fr}.content-index{grid-column:1;grid-row:1;position:static;max-height:none}.content-body,.content-layout--docs .content-body{grid-column:1;grid-row:2}.docs-index{overflow:hidden}.docs-index-current{display:flex;margin-bottom:8px}.docs-index ol{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-bottom:6px}.docs-index li{flex:0 0 min(72vw,260px)}.docs-index .docs-index-list-current{display:none}.docs-index a{min-height:44px;padding:8px 10px;border-left:0;border-bottom:2px solid transparent;background:var(--bg2)}.docs-index a[aria-current="page"]{border-bottom-color:var(--amber)}.pathfinder-row{grid-template-columns:minmax(160px,.6fr) minmax(0,1fr)}.pathfinder-links{grid-column:1/-1;justify-content:flex-start;padding-bottom:18px}.faq-provenance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pathfinder-row{grid-template-columns:1fr;gap:6px;padding:18px 0}.pathfinder-links{grid-column:auto;padding:0}.content-hero h1{font-size:clamp(38px,12vw,54px)}.content-answer{padding-left:16px}.content-table{border-radius:8px}.content-table table{min-width:680px}.faq-provenance{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+main>header{padding:clamp(50px,7vw,90px) 0 clamp(40px,5vw,60px)}
+.skill-hero{position:relative;overflow:hidden;min-height:min(680px,calc(100svh - 90px));display:grid;align-items:end}
+.skill-hero .wrap{position:relative;z-index:2}
+.skill-hero-bg{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.78;filter:saturate(1.18) contrast(1.08) brightness(1.08);scale:1.015}
+.skill-hero:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(10,12,16,.96) 0%,rgba(10,12,16,.8) 36%,rgba(10,12,16,.24) 68%,rgba(10,12,16,.04) 100%),
+  linear-gradient(0deg,rgba(10,12,16,.9) 0%,rgba(10,12,16,.08) 65%,rgba(10,12,16,.62) 100%);z-index:1}
+.crumbs{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-bottom:22px}.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none}.crumbs li+li:before{content:"/";margin-right:6px;color:rgba(255,255,255,.3)}
+.crumbs a{min-height:40px;display:inline-flex;align-items:center}.crumbs a:hover{color:var(--amber)}
+h1{font-weight:700;font-size:clamp(34px,5vw,62px);line-height:1.06;letter-spacing:0;max-width:18ch}
+.lede{margin-top:24px;max-width:70ch;color:var(--dim)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--cyan);box-shadow:0 0 0 1px rgba(255,255,255,.12);border-radius:10px;background:rgba(15,18,24,.68);padding:7px 12px;backdrop-filter:blur(10px)}
+a.chip{min-height:44px;display:inline-flex;align-items:center;transition-property:color,box-shadow,scale;transition-duration:180ms}
+a.chip:hover{color:var(--amber);box-shadow:0 0 0 1px rgba(255,180,84,.5)}
+a.chip:active{scale:.96}
+.chip.a{color:var(--amber)}
+.science{max-width:74ch}
+.science p{color:var(--dim);margin:18px 0}
+.science .katex-display{margin:26px 0;padding:18px 20px;background:var(--bg2);border:1px solid var(--line);border-left:2px solid var(--cyan);overflow-x:auto}
+.science .katex{font-size:1.05em;color:var(--ink)}
+.skilltext{max-width:78ch}
+.skilltext>h2:first-child{display:none}
+.skilltext h2{font-size:26px;margin:44px 0 14px}
+.skilltext h3{font-size:20px;margin:32px 0 10px}
+.skilltext p,.skilltext li{color:var(--dim);font-size:16px}
+.skilltext ul,.skilltext ol{padding-left:24px;margin:14px 0}
+.skilltext li{margin:6px 0}
+.skilltext pre{margin:18px 0}
+.skilltext code:not(pre code){background:#07090c;border:1px solid var(--line);padding:1px 6px;font-size:13px;color:var(--cyan)}
+.skilltext table{border-collapse:collapse;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+.skilltext th,.skilltext td{border:1px solid var(--line);padding:8px 12px;text-align:left;color:var(--dim)}
+.skilltext th{color:var(--ink);font-family:var(--disp);font-weight:600}
+.skilltext a{color:var(--cyan)}
+.skilltext a:hover{text-decoration:underline}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:40px}
+.pn a{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:12px 18px;transition:color .2s,border-color .2s}
+.pn a:hover{color:var(--amber);border-color:var(--amber)}
+.hero-evidence-caption{margin-top:14px;font:12px/1.45 var(--mono);color:var(--cyan)}
+.card-preview-wrap{position:relative;display:block;overflow:hidden;margin:-10px -10px 8px;border-radius:11px;background:#090c11}
+.card>.primary-evidence-panel{margin:0 0 14px}
+.evidence-ledger{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-18px 0 24px;padding:14px 16px;border-radius:13px;background:rgba(14,17,23,.82);box-shadow:0 0 0 1px rgba(255,255,255,.075)}
+.evidence-ledger code{font-family:var(--mono);font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.runtime-evidence-disclosures{display:grid;gap:14px;margin:0 0 28px}.runtime-evidence-disclosure{padding:20px;border-radius:16px;background:linear-gradient(145deg,rgba(19,24,33,.94),rgba(10,13,18,.96));box-shadow:var(--shadow-card)}
+.runtime-evidence-head{display:flex;align-items:start;justify-content:space-between;gap:18px}.runtime-evidence-head code{color:var(--cyan);font:12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}.runtime-evidence-head h3{margin-top:6px;font-size:21px}
+.runtime-evidence-disclosure dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin-top:16px;overflow:hidden;border-radius:10px;background:var(--line)}.runtime-evidence-disclosure dl div{padding:11px 12px;background:var(--bg2)}.runtime-evidence-disclosure dt{font:12px/1.35 var(--mono);color:var(--dim)}.runtime-evidence-disclosure dd{margin-top:4px;font:500 12px/1.35 var(--mono);color:var(--amber)}.runtime-evidence-disclosure dd[data-verdict="PASS"]{color:var(--lime)}
+.runtime-evidence-disclosure ul{margin:15px 0 0;padding-left:20px}.runtime-evidence-disclosure li{margin-top:5px;color:var(--dim);font-size:14px}
+.evidence-report-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.evidence-report-links a{display:grid;gap:6px;min-height:72px;padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.evidence-report-links code{color:var(--cyan);font:12px/1.4 var(--mono);overflow-wrap:anywhere}.evidence-report-links span{color:var(--dim);font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.skill-guides{margin-top:52px;padding-top:22px;border-top:1px solid var(--line)}.skill-guides h3{font-size:22px}.skill-guides ul{margin-top:12px;list-style:none;border-top:1px solid var(--line)}.skill-guides li{border-bottom:1px solid var(--line)}.skill-guides a{min-height:52px;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:18px;color:var(--dim);font-size:14px;transition-property:color,scale;transition-duration:160ms}.skill-guides a span{font:12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}.skill-guides a:hover{color:var(--amber)}.skill-guides a:active{scale:.96}
+@media (max-width:720px){
+  .skill-hero{min-height:auto;padding:58px 0 52px}
+  .skill-hero-bg{opacity:.3}
+  .skill-hero:before{background:linear-gradient(90deg,rgba(10,12,16,.98),rgba(10,12,16,.82)),linear-gradient(0deg,rgba(10,12,16,.96),rgba(10,12,16,.45) 54%,rgba(10,12,16,.88))}
+  .evidence-ledger{align-items:flex-start;flex-direction:column}
+  .runtime-evidence-head{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a><header class="site-nav"><div class="wrap">
+  <a class="brand" href="/">Three.js WebGPU Skill&nbsp;Pack</a>
+  <nav class="links" aria-label="Primary navigation"><a href="/#flagships">Examples</a><a href="/#skills">Skills</a><a href="/guides/">Guides</a><a href="/evidence/">Evidence</a><a href="/#install">Install</a><a href="https://github.com/linegel/threejs-complete-set-of-skill">GitHub</a></nav>
+</div></header>
+
+<main id="main-content" tabindex="-1">
+<header class="">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Skill Pack</a></li><li><a href="../#skills">Worlds and Environments</a></li><li aria-current="page">Water Optics</li></ol></nav>
+    <h1 style="view-transition-name:skill-threejs-water-optics">Water Optics</h1>
+    <p class="lede">Solve bounded and coastal water in Three.js WebGPU/TSL. Use for parametric waves, local heightfields, bathymetric wave transport, wet/dry shallow water, two-way body coupling, external free-surface presentation, or water optics and offshore handoffs.</p>
+    <div class="meta-row">
+      <span class="chip a">$threejs-water-optics</span>
+      <span class="chip">1 primary target</span>
+      <span class="chip">2 flagships</span>
+      <span class="chip">2 secondary surfaces</span>
+      <span class="chip">accepted runtime evidence</span>
+      <span class="chip">Latest skill update <time datetime="2026-07-16T19:46:25+03:00">2026-07-16</time></span>
+    <a class="chip" href="https://github.com/linegel/threejs-complete-set-of-skill/commit/62a9bc59330c44827824665323823883e88f100c">commit 62a9bc5 ↗</a>
+      <a class="chip" href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/SKILL.md">SKILL.md on GitHub ↗</a>
+      <a class="chip" href="https://raw.githubusercontent.com/linegel/threejs-complete-set-of-skill/main/skills/threejs-water-optics/SKILL.md">raw (for agents) ↗</a>
+    </div>
+  </div>
+</header>
+
+
+  <section class="section" id="primary-implementations" aria-labelledby="primary-implementations-title"><div class="wrap">
+    <h2 id="primary-implementations-title">Primary target surface</h2>
+    <p class="sub">These rendering routes are generated from canonical source. Native-WebGPU acceptance remains separate from entrypoint availability.</p>
+    <div class="grid">
+      <a class="card" href="../demos/webgpu-bounded-water/">
+        <span class="primary-evidence-panel " data-evidence-state="accepted" data-preview-for="webgpu-bounded-water">
+    <span class="primary-evidence-label">Canonical capture</span>
+    <strong>Accepted evidence published</strong>
+    <span><code>fb62459b213a</code> source hash</span>
+    <span>11 fixed states · 6 runtime proof requirements</span>
+  </span>
+        <span class="card-head"><span class="card-kind">Canonical lab</span><span class="status status--accepted">Accepted</span></span>
+        <h3>WebGPU Bounded Water</h3>
+        <p>1 fixed scenarios, 6 mechanism routes, and 4 locked tiers.</p>
+        <span class="card-meta">Open published implementation →</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="section" id="flagship-participation" aria-labelledby="flagship-participation-title"><div class="wrap">
+    <h2 id="flagship-participation-title">Flagship participation</h2>
+    <p class="sub">This skill contributes to the following cross-skill owner graphs.</p>
+    <div class="grid">
+      <a class="card" href="../demos/weathered-world/">
+        <span class="primary-evidence-panel " data-evidence-state="incomplete" data-preview-for="weathered-world">
+    <span class="primary-evidence-label">Canonical capture</span>
+    <strong>Runtime evidence pending</strong>
+    <span><code>35d83f502279</code> source hash</span>
+    <span>10 fixed states · 5 runtime proof requirements</span>
+  </span>
+        <span class="card-head"><span class="card-kind">Planetary environment</span><span class="status status--pending">Evidence pending</span></span>
+        <h3>Weathered World</h3>
+        <span class="card-meta">6 mechanisms · 3 locked tiers</span>
+      </a>
+      <a class="card" href="../demos/creature-habitat/">
+        <span class="card-preview-wrap" data-preview-for="creature-habitat" data-preview-source="creature-habitat" data-preview-classification="inspected-runtime-evidence-preview"><picture class="responsive-preview">
+          <source type="image/avif" srcset="../visual-validation/creature-habitat/final.design.avif" />
+          <source type="image/webp" srcset="../visual-validation/creature-habitat/final.design.webp" />
+          <img data-responsive-preview src="../visual-validation/creature-habitat/final.design.png" alt="Accepted demo-sourced runtime evidence for Creature Habitat" class="card-preview" width="1200" height="800" loading="lazy" decoding="async" />
+        </picture><span class="media-caption">Accepted demo-sourced runtime evidence</span></span>
+        <span class="card-head"><span class="card-kind">Actors and environment</span><span class="status status--accepted">Accepted</span></span>
+        <h3>Creature Habitat</h3>
+        <span class="card-meta">5 mechanisms · 3 locked tiers</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="section" id="evidence-reports" aria-labelledby="evidence-reports-title"><div class="wrap">
+    <h2 id="evidence-reports-title">Evidence reports</h2>
+    <p class="sub">Source hashes, claim verdicts, promoted same-lab media, fixed routes, exact tier contracts, and current limitations.</p>
+    <nav class="evidence-report-links" aria-label="Evidence reports for Water Optics"><a href="../evidence/webgpu-bounded-water/"><code>webgpu-bounded-water</code><span>accepted</span></a><a href="../evidence/weathered-world/"><code>weathered-world</code><span>evidence pending</span></a><a href="../evidence/creature-habitat/"><code>creature-habitat</code><span>accepted</span></a></nav>
+  </div></section>
+
+  <div class="section" id="approach"><div class="wrap">
+    <h2>The approach, mathematically</h2>
+    <div class="science">
+<p>Bounded water couples a compute heightfield with physically-grounded shading. The simulation
+integrates the damped wave equation on a storage-texture ping-pong:</p>
+$$\frac{\partial^2 h}{\partial t^2} = c^2 \nabla^2 h - \beta\,\frac{\partial h}{\partial t}$$
+<p>Underwater light follows Beer–Lambert absorption along the refracted path length $d$,
+per RGB channel (red dies first):</p>
+$$L(d) = L_0\, e^{-\sigma_a d}, \qquad \sigma_a = (\sigma_r, \sigma_g, \sigma_b)$$
+<p>Caustics come from the differential-area ratio of a refracted beam — brightness is the inverse
+Jacobian of the ray-footprint map, and Fresnel splits reflection/refraction by angle
+(Schlick approximation):</p>
+$$I_c \propto \left|\det \frac{\partial \mathbf x_{floor}}{\partial \mathbf x_{surface}}\right|^{-1},
+\qquad F(\theta) = F_0 + (1-F_0)(1-\cos\theta)^5$$</div>
+  </div></div>
+
+
+  <div class="section" id="examples"><div class="wrap">
+    <h2>Accepted primary labs</h2>
+    <p class="sub">Only schema-v2 labs with accepted runtime and evidence contracts appear here. Other source directories remain visible through the demo registry without being promoted to runnable proof.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/linegel/threejs-complete-set-of-skill/tree/main/threejs-water-optics/examples/webgpu-bounded-water">
+        <h4>webgpu-bounded-water</h4>
+        <span class="card-meta">threejs-water-optics/examples/webgpu-bounded-water</span>
+      </a>
+    </div>
+  </div></div>
+
+  <div class="section" id="validation"><div class="wrap">
+    <h2>Preview and evidence ledger</h2>
+    <p class="sub">Every image identifies what it proves. Page screenshots demonstrate the published presentation only; generated inputs demonstrate asset channels only; rendering acceptance still requires same-lab readback and a schema-v2 bundle.</p>
+    <div class="evidence-ledger"><span class="status status--accepted">Accepted runtime evidence available</span><code>0 published images</code></div>
+
+    <div class="primary-evidence-panel" data-evidence-state="incomplete"><span class="primary-evidence-label">Same-lab evidence</span><strong>No runtime image promoted</strong><span>The page remains image-free until this skill's own lab supplies hash-bound pixels.</span></div>
+  </div></div>
+
+<div class="section" id="skill-text"><div class="wrap">
+  <h2>The full skill</h2>
+  <p class="sub">The complete SKILL.md as loaded by agents, rendered verbatim.</p>
+  <div class="skilltext"><h2>Water Optics</h2>
+<p>Select the least complex water representation that owns the requested
+observable, then derive displacement, derivatives, foam, wetness, and optical
+transport from that state.</p>
+<h2>1. Gate the water model</h2>
+<table>
+<thead>
+<tr>
+<th>Required observable</th>
+<th>Representation</th>
+<th>Invalid when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Static surface and bathymetry; only bottom visibility, refraction, attenuation, or caustics matter</td>
+<td>Static bathymetry plus optical transport</td>
+<td>Surface motion, waterline motion, or interaction is required</td>
+</tr>
+<tr>
+<td>Prescribed coast-following crests; no flow or interaction claim</td>
+<td>Coast SDF plus prescribed shoreline phase</td>
+<td>Diffraction, run-up, bulk flow, or changing wet/dry topology matters</td>
+</tr>
+<tr>
+<td>Few coherent waves; no local disturbance</td>
+<td>Parametric displaced surface</td>
+<td>Broad stochastic bands or dense interaction dominate</td>
+</tr>
+<tr>
+<td>Bounded weak waves and local impulses</td>
+<td>Linear heightfield</td>
+<td>Breaking, bulk flow, or wet/dry topology matters</td>
+</tr>
+<tr>
+<td>Fixed bathymetry; phase-averaged shoaling/refraction</td>
+<td>Wave action or rays</td>
+<td>Diffraction, interference, or instantaneous crest parity matters</td>
+</tr>
+<tr>
+<td>Fixed bathymetry; linear diffraction/interference</td>
+<td>Frequency-domain mild slope</td>
+<td>Breaking, run-up, moving bed, or live broad spectra matter</td>
+</tr>
+<tr>
+<td>Long waves over permanently wet variable depth</td>
+<td>Linear elevation/discharge shallow water</td>
+<td>Wet/dry fronts, bores, or finite-amplitude flow matter</td>
+</tr>
+<tr>
+<td>Run-up, bores, depth-averaged wakes, or changing wet topology</td>
+<td>Positivity-preserving nonlinear shallow water</td>
+<td>Dispersive or three-dimensional breaking is required</td>
+</tr>
+<tr>
+<td>Overturning, entrained air, jets, or three-dimensional vortices</td>
+<td>External free-surface/particle/VOF solver</td>
+<td>A single-valued or depth-averaged model is sufficient</td>
+</tr>
+<tr>
+<td>Body motion affects water and water reaction affects the body</td>
+<td>Selected water solver plus the two-way coupling branch</td>
+<td>One-way visual following or a prescribed wake is sufficient</td>
+</tr>
+</tbody></table>
+<p>Route broad homogeneous wind sea or swell to <code>$threejs-spectral-ocean</code>. Normal-
+only detail is a display optimization, not another physical owner.</p>
+<p>Record domain size, smallest resolved wavelength, interaction radius,
+bathymetric variation, phase/error tolerance, conservation needs, wet/dry
+topology, and sustained budget. Hybridize only across an explicit spatial or
+frequency handoff.</p>
+<p><strong>Complete when:</strong> every required observable has exactly one valid owner and
+every rejected representation has a stated validity or measured cost reason.</p>
+<h2>2. Freeze coordinates, state, and ownership</h2>
+<p>Use metres and seconds in a stable physics frame:</p>
+<pre><code class="language-text">z_b(x,z) = upward-positive bed elevation
+eta(x,z,t) = free-surface elevation
+h = max(eta-z_b,0)
+
+phi &gt; 0 on land
+phi = 0 at the authored still-water coast
+phi &lt; 0 in water.
+</code></pre>
+<p>Declare the water datum, gravity, bed and coast-distance sources, valid mask,
+cell footprint, reconstruction/filter, boundary labels, obstacle representation,
+current, and clock. Horizontal coast distance is not vertical water depth.</p>
+<p>Assign exactly one owner to water state, geometry, offshore forcing, foam,
+exposed-bed wetness, caustics, opaque refraction inputs, and final output.
+Every boundary is periodic, reflecting/wall, absorbing/radiation, prescribed
+inflow, or outflow with a named mathematical treatment.</p>
+<p>For each water boundary, declare producer, consumer, and state owner; units and
+stable physics frame/origin; sample instant or application interval, clock,
+cadence, and sample phase; support/filter; validity, staleness, and error; and
+state/resource versions. Distinguish rates from interval-integrated mass,
+momentum, or energy. Name forcing, reaction, geometry, and presentation
+ownership and their order. A clock discontinuity, rebase, representation or
+owner change, or incompatible version resets every dependent solver, foam,
+wetness, query, and temporal state. Invoke <code>$threejs-choose-skills</code> when a
+multi-system route still needs ownership selection.</p>
+<p><strong>Complete when:</strong> bed, coast, datum, state, boundary, clock, and output
+ownership agree at every sample; the SDF zero contour and <code>z_b=eta_0</code> contour
+meet their declared gate.</p>
+<h2>3. Implement the selected branch</h2>
+<p>Read only the linked heading span: start at the heading and stop before the next
+heading at the same or higher level.</p>
+<table>
+<thead>
+<tr>
+<th>Selected representation</th>
+<th>Required reference spans</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Static surface and bathymetry</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#domain-data-and-invariants">Domain data and invariants</a>, then the required optical spans below</td>
+</tr>
+<tr>
+<td>Parametric displaced surface</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#exact-parametric-waves">Exact parametric waves</a> and <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#physics-horizontal-queries">Physics-horizontal queries</a></td>
+</tr>
+<tr>
+<td>Bounded linear heightfield</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#bounded-linear-heightfield">Bounded linear heightfield</a></td>
+</tr>
+<tr>
+<td>Prescribed coast-following phase</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#domain-data-and-invariants">Domain data and invariants</a> and <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#prescribed-shoreline-phase">Prescribed shoreline phase</a></td>
+</tr>
+<tr>
+<td>Wave action or rays</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#domain-data-and-invariants">Domain data and invariants</a> and <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#depth-aware-wave-action-and-rays">Depth-aware wave action and rays</a></td>
+</tr>
+<tr>
+<td>Frequency-domain mild slope</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#domain-data-and-invariants">Domain data and invariants</a> and <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#mild-slope-branch">Mild-slope branch</a></td>
+</tr>
+<tr>
+<td>Fixed-wet linear shallow water</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#domain-data-and-invariants">Domain data and invariants</a> and <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#fixed-wet-linear-shallow-water">Fixed-wet linear shallow water</a></td>
+</tr>
+<tr>
+<td>Nonlinear wet/dry shallow water</td>
+<td><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#domain-data-and-invariants">Domain data and invariants</a> and <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#nonlinear-shallow-water-with-wetdry-fronts">Nonlinear shallow water with wet/dry fronts</a></td>
+</tr>
+<tr>
+<td>External solver</td>
+<td>Use the <a href="#external-solver">External solver</a> adapter contract below; load only shared spans needed by its published channels</td>
+</tr>
+</tbody></table>
+<p>Load these additional spans only when the named concern is selected:</p>
+<ul>
+<li>offshore coupling: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#offshorenearshore-handoff">Offshore/nearshore handoff</a>;</li>
+<li>breaking, foam, or exposed-bed wetness: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#breaking-foam-and-wetness">Breaking, foam, and wetness</a>;</li>
+<li>sparse execution: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#sparse-active-tiles">Sparse active tiles</a>;</li>
+<li>live-grid CPU queries: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#live-gpu-grid-query-contract">Live GPU-grid query contract</a>;</li>
+<li>receiver caustics: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#receiver-space-caustics">Receiver-space caustics</a>;</li>
+<li>refraction or interface reflection: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#refraction-and-fresnel">Refraction and Fresnel</a>;</li>
+<li>absorption or scattering: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#beer-lambert-transport">Beer-Lambert transport</a>;</li>
+<li>coastal optical/lifecycle integration: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#optics-and-presentation">Optics and presentation</a>;</li>
+<li>GPU implementation: <a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#webgpu-implementation">WebGPU implementation</a>.</li>
+</ul>
+<p>After a surface/optics branch, apply the matching bullets in
+<a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/water-surface-system.md#acceptance">surface acceptance</a>. After a
+coastal branch, apply the matching bullets in
+<a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/references/coastal-water-system.md#acceptance">coastal acceptance</a>.</p>
+<h3>Parametric surface</h3>
+<p>Evaluate one displacement map, both analytic tangents, the horizontal
+Jacobian, and the upward cross-product normal. Physics-horizontal queries invert
+the horizontal map.</p>
+<p><strong>Branch complete when:</strong> parameter and physics-horizontal samples have
+unambiguous semantics; analytic tangents/normals match finite differences; the
+minimum Jacobian is positive or every fold is classified invalid; and query
+residuals meet their gate.</p>
+<h3>Bounded linear heightfield</h3>
+<p>Use ping-ponged height/vertical-velocity state, fixed <code>dt</code>, dimensioned
+sources, an explicit boundary condition, and this dispatch order:</p>
+<pre><code class="language-text">event gather -&gt; propagate -&gt; swap -&gt; derivatives -&gt; optical auxiliaries.
+</code></pre>
+<p>Before accepting this branch, import the
+<a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/skills/threejs-water-optics/scripts/bounded-heightfield-dispersion.mjs">bounded-heightfield dispersion comparator</a>
+and call <code>boundedHeightfieldDispersion()</code> with the selected <code>c</code>, <code>dt</code>, <code>dx</code>,
+<code>dz</code>, <code>kx</code>, and <code>kz</code>. It predicts the undamped (<code>gamma=0</code>) discrete phase;
+compare that prediction with the measured analytic-mode phase. Measure
+amplitude error independently for the actual damping and source configuration.</p>
+<p><strong>Branch complete when:</strong> the CFL margin is positive; analytic-mode phase and
+amplitude errors, boundary reflection, mean drift, precision error, and
+finite-value scan pass; overlapping events have no write race; and every
+consumer reads derivatives from the new state.</p>
+<h3>Prescribed coast-following phase</h3>
+<p>Derive crest phase from coast distance or a converged eikonal travel-time field.
+The phase branch owns crest placement and a prescribed wash mask only; it makes
+no flow, momentum, or wave-energy claim.</p>
+<p><strong>Branch complete when:</strong> crest direction, spacing, and speed; coastwise
+continuity; eikonal residual and unreachable classification; medial-axis coast
+ownership; and fragment-footprint filtering all pass their gates, with the
+no-flow/no-energy claim explicit.</p>
+<h3>Wave action or rays</h3>
+<p>Transport dimensioned action/energy by frequency and direction. Keep current,
+intrinsic frequency, group velocity, quadrature, dissipation, and a separately
+owned display phase explicit. Rays make no diffraction/interference claim.</p>
+<p><strong>Branch complete when:</strong> dispersion/group velocity, phase-loop or curl,
+action/energy balance, shoaling/refraction, regularization, and handoff
+reflection pass over the represented band.</p>
+<h3>Mild slope</h3>
+<p>Solve complex phase/amplitude for fixed, slowly varying bathymetry with
+radiation/open boundaries. Prefer an offline solution when sources and
+bathymetry are stationary.</p>
+<p><strong>Branch complete when:</strong> manufactured or independent-reference convergence,
+phase/amplitude interpolation, boundary reflection, and stored-field
+invalidation pass.</p>
+<h3>Fixed-wet linear shallow water</h3>
+<p>Evolve surface perturbation and depth-integrated discharge with compatible
+discrete divergence/gradient or one finite-volume flux.</p>
+<p><strong>Branch complete when:</strong> permanently wet state is enforced; mass and declared
+energy behavior close; dispersion and boundary reflection pass; and no
+wet/dry, bore, or finite-amplitude claim is made.</p>
+<h3>Nonlinear wet/dry shallow water</h3>
+<p>Evolve conservative depth and momentum with one canonical face flux,
+well-balanced bathymetry, positivity-preserving update, dry-cell division
+policy, fixed stable step, and conservative source accounting.</p>
+<p><strong>Branch complete when:</strong> depth stays nonnegative without unreported clamping;
+lake at rest remains stationary; mass closes against boundary/source fluxes;
+dry cells stay finite; shoreline/run-up and grid/timestep/dry-threshold
+convergence pass; and boundary reflection is within gate.</p>
+<h3>External solver</h3>
+<p>Consume its versioned surface, velocity, wet/dry, material, and presentation
+state through an explicit adapter. Keep external process/queue/fence latency
+and unavailable channels visible.</p>
+<p><strong>Branch complete when:</strong> units, frame, clock, interpolation, error, lifecycle,
+failure/recovery, and presentation ownership are proven; the render frame does
+not synchronously read back or advance the external solve.</p>
+<h3>Two-way body coupling</h3>
+<p>When body motion must affect water and water must react on the body, use one
+declared coupling interval:</p>
+<pre><code class="language-text">predict body state
+-&gt; sample the same previous/current water bracket at body support points
+-&gt; scatter displacement or impulse to water conservatively
+-&gt; advance water once
+-&gt; reduce reaction force, torque, and interface work over the same support
+-&gt; correct body state
+-&gt; commit both versions together.
+</code></pre>
+<p>Use one physics frame, units, sample identity, and support/Jacobian convention.
+Keep collision and render LOD out of the coupling support. Classify the method
+as explicit loose coupling or bounded residual iteration; strong added-mass or
+stiff feedback requires the iterative branch or an external coupled solver.</p>
+<p><strong>Branch complete when:</strong> equal-and-opposite impulse, force, torque, displaced
+volume, and interface-work residuals meet their gates; stationary buoyancy,
+translation/rotation, grid/timestep, and iteration controls converge; and no
+render-frame readback advances or corrects either state.</p>
+<h2>4. Derive shared surface state once</h2>
+<p>Geometry, tangents, normal, velocity, shadows, foam source, refraction, and
+temporal consumers derive from the selected state version. A handoff has one
+geometry owner at every location. Coherent surfaces use matched amplitude and
+differentiate the blend, including weight gradients; power windows apply only
+to independent or orthogonal bands.</p>
+<p>Build one foam source from the strongest represented cause: modeled breaking
+loss, calibrated shock/entropy loss, exact compression/Jacobian, or prescribed
+crest arrival. Store either transported coverage or conserved areal density
+and use its matching equation. One dissipation partition drives one history.</p>
+<p>Exactly one exposed-bed receiver owns wetness. Inundation or a declared
+prescribed wash mask sets it wet; drying is timestep-correct. Wetness changes
+receiver material response, not water mass or shoreline geometry.</p>
+<p>For sparse coastal execution, activate from causal influence and interaction
+support rather than visibility alone. Fill halos and boundaries before
+whole-tile stencils; preserve one face flux across neighbors; account for
+activation/deactivation state and error.</p>
+<p><strong>Complete when:</strong> one state version explains every geometric and optical
+consumer, foam and wetness each have one owner and reset rule, sparse inactive
+regions have an explicit model, and no displayed seam has two surfaces.</p>
+<h2>5. Evaluate optical transport</h2>
+<p>The opaque color/depth input excludes water. Reconstruct and validate the
+refracted ray before using its length. Classify the incident side, use exact
+dielectric Fresnel near total internal reflection, and apply Beer-Lambert
+extinction in metres:</p>
+<pre><code class="language-text">sigma_t = sigma_a + sigma_s
+T = exp(-sigma_t pathLengthMeters)
+
+L_water = F L_reflection
+        + (1-F) [T L_background + (1-T) omega_0 L_source].
+</code></pre>
+<p>Foam replaces a bounded fraction of this response. A specular BRDF owns sun
+glint unless another explicitly budgeted lobe replaces it.</p>
+<p>Caustics deposit surface-cell power in receiver space using the determinant of
+the receiver map. Track invalid/TIR samples, power before and after deposition,
+regularization, filtering, and clamp.</p>
+<p><strong>Complete when:</strong> Fresnel/TIR classification, refracted-ray residual,
+path-length validity, absorption/scattering partition, caustic receiver
+placement, energy ledger, and final/no-optics/no-caustics/no-foam views pass.</p>
+<h2>6. Integrate GPU state and lifecycle</h2>
+<p>Run <code>await renderer.init()</code> and require
+<code>renderer.backend.isWebGPUBackend === true</code> before allocating or submitting
+compute/storage work. Simulation textures use <code>NoColorSpace</code>, explicit
+precision, no generated mips, and integer loads for stencils. Each whole-grid
+producer/consumer dependency crosses a dispatch boundary.
+<code>renderer.computeAsync(...)</code> is initialization-safe; its resolved promise is
+not GPU-completion evidence. Keep simulation resolution independent of
+viewport resolution.</p>
+<p>Render with one scene pass, one <code>RenderPipeline</code>, and one output transform. If
+<code>renderOutput(...)</code> owns conversion, set
+<code>pipeline.outputColorTransform = false</code>. After replacing
+<code>pipeline.outputNode</code>, set <code>pipeline.needsUpdate = true</code>.
+Presentation consumes immutable previous/current state with stable identity.
+Resize, representation, cadence, active-domain, datum, origin, source, and
+solver-version changes migrate compatible state or reset every dependent
+history. Dispose resources and listeners with their owner.</p>
+<p><strong>Complete when:</strong> the initialized native-WebGPU backend/capabilities, dispatch
+and allocation inventory, peak live bytes, precision comparison, warm sustained
+timings, and rebuild/dispose plateau are recorded; no frame-critical readback
+or double output transform remains.</p>
+<h2>7. Final falsification</h2>
+<p>Inspect the applicable diagnostics, not only the final image:</p>
+<ul>
+<li>bathymetry, coast distance/frame, wet mask, boundaries, state, derivatives;</li>
+<li>phase/action/discharge, energy or mass residuals, reflection, wet/dry state;</li>
+<li>foam source/transport/reaction and wetness history;</li>
+<li>refraction validity, Fresnel/TIR, extinction terms, caustic deposition;</li>
+<li>final and disabled-effect captures at fixed cameras and multiple times.</li>
+</ul>
+<p><strong>Complete when:</strong> every selected branch criterion passes, every omitted
+phenomenon is outside the claim, every handoff has one producer and consumer,
+every resource has an owner and reset/dispose rule, and one causal water state
+reaches one final output transform.</p>
+</div>
+  <aside class="skill-guides" aria-labelledby="related-guides-title"><h3 id="related-guides-title">Related guides</h3><ul><li><a href="/industries/browser-games/"><span>Industries</span>Three.js WebGPU Skills for Browser Games</a></li></ul></aside>
+  <div class="pn">
+    <a href="threejs-volumetric-clouds.html">← Volumetric Clouds</a>
+    <a href="threejs-ambient-contact-shading.html">Ambient Contact Shading →</a>
+  </div>
+</div></div>
+
+
+  <div class="section" id="demos"><div class="wrap">
+    <h2>Secondary provider surfaces</h2>
+    <p class="sub">Preserved concept proxies and generated-asset previews. They are excluded from primary completion counts and link to the canonical lab through the schema-v2 registry.</p>
+    <div class="gallery">
+      <a href="../demos/water-integration-surface/"><figure>
+        <span class="preview-media" data-preview-classification="conceptproxy"><picture class="responsive-preview">
+          <source type="image/avif" srcset="../visual-validation/water-integration-surface/integration-surface-readback.avif" />
+          <source type="image/webp" srcset="../visual-validation/water-integration-surface/integration-surface-readback.webp" />
+          <img data-responsive-preview src="../visual-validation/water-integration-surface/integration-surface-readback.png" alt="Live concept proxy screenshot for Water Integration Surface; not canonical runtime evidence" width="640" height="400" loading="lazy" decoding="async" />
+        </picture></span>
+        <figcaption><strong>Water Integration Surface</strong><span>Concept proxy · The mask registry is intentionally shown as incomplete until a screen-space mask texture and water-material hook are implemented. The host project owns post-processing, transparent ordering, and final output conversion.</span></figcaption>
+      </figure></a>
+      <a href="../demos/water-generated-caustics/"><figure>
+        <span class="preview-media" data-preview-classification="generatedassetpreview"><picture class="responsive-preview">
+          <source type="image/avif" srcset="../visual-validation/water-generated-caustics/final.design.avif" />
+          <source type="image/webp" srcset="../visual-validation/water-generated-caustics/final.design.webp" />
+          <img data-responsive-preview src="../visual-validation/water-generated-caustics/final.design.png" alt="Live generated asset preview screenshot for Bounded Water Caustic Projection; not canonical runtime evidence" width="1200" height="760" loading="lazy" decoding="async" />
+        </picture></span>
+        <figcaption><strong>Bounded Water Caustic Projection</strong><span>Generated asset preview · Generated caustic textures are reduced-tier source data. The production path remains compute differential-area caustics in the water skill.</span></figcaption>
+      </figure></a>
+    </div>
+  </div></div>
+
+</main>
+
+<div class="wrap"><footer>
+  <div class="footer-summary">Three.js WebGPU Skill Pack: TSL, procedural graphics, and visual validation.
+    <span>Three r185.1 · 40 primary targets · 25 accepted · build <code>b951f1701846</code></span>
+    <span>Compiling shaders? <a href="https://devme.me/">devme.me</a> has dev memes worth the wait.</span>
+  </div>
+  <div class="footer-groups">
+    <div class="footer-group"><strong>Build</strong><a href="/#skills">Skills</a><a href="/#flagships">Examples</a><a href="/industries/">Industries</a></div>
+    <div class="footer-group"><strong>Decide</strong><a href="/for/">Who it is for</a><a href="/compare/">Compare</a><a href="/alternatives/">Alternatives</a><a href="/pricing/">Pricing</a></div>
+    <div class="footer-group"><strong>Adopt</strong><a href="/docs/">Docs</a><a href="/migrate/">Migration</a><a href="/agents/">Agent docs</a><a href="/faq/">FAQ</a></div>
+    <div class="footer-group"><strong>Proof</strong><a href="/evidence/">Evidence</a><a href="/about/">Method</a><a href="https://github.com/linegel/threejs-complete-set-of-skill">Repository</a><a href="https://github.com/linegel/threejs-complete-set-of-skill/blob/main/LICENSE">License</a></div>
+  </div>
+</footer></div>
+</body>
+</html>

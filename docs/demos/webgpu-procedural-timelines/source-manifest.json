@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-procedural-timelines",
+  "kind": "canonical-lab",
+  "status": "incomplete",
+  "canonicalSource": [
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/timeline.js",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/quaternion-helpers.js",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/gpu-instance-motion.js",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/route-state.js",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/main.js",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/browser.mjs",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/capture-hook.mjs",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/capture.mjs",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/validate-artifacts.mjs",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/mechanism/launch-and-staging/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/mechanism/spin-docking/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/mechanism/debris-release/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/mechanism/quaternion-and-reparent/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/mechanism/compute-storage/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/mechanism/interpolation-and-velocity/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/tier/full/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/tier/balanced/index.html",
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/tier/test-minimum/index.html"
+  ],
+  "sourceHashInputs": [
+    "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines"
+  ],
+  "browserEntry": "threejs-procedural-motion-systems/examples/webgpu-procedural-timelines/index.html",
+  "sourceHash": "sha256:75dc31ba17b9a98981bc67e8517eaaa97542ffa9d2bbef2e72929db178ebe709",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-procedural-timelines",
+    "docs/demos/assets/index-c43JCY43.js",
+    "docs/demos/assets/main-BYtol3Qi.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/index-c43JCY43.js",
+    "docs/demos/assets/main-BYtol3Qi.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:1c9e7737fedbcdb1473aa0c2bf3b68b19ec1249d51e09fc78fa474fb7d79a258",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "correctness"
+}

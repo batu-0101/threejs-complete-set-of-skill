@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-shadow-pipeline-integration",
+  "kind": "integration-demo",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-scalable-real-time-shadows/examples/webgpu-shadow-pipeline-integration/main.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-shadow-pipeline-integration/index.html",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/canonical-lab.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/cached-clipmap-shadow-node-v2.js"
+  ],
+  "sourceHashInputs": [
+    "labs/runtime/webgpu-device-identity.mjs",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/cached-clipmap-shadow-node-v2.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/canonical-lab.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/clipmap-config.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/routes.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-cached-clipmap-shadow/shadow-architectures.js",
+    "threejs-scalable-real-time-shadows/examples/webgpu-shadow-pipeline-integration"
+  ],
+  "browserEntry": "threejs-scalable-real-time-shadows/examples/webgpu-shadow-pipeline-integration/index.html",
+  "sourceHash": "sha256:aa939380149e6a342b386e1a409c5f08636a10b6a07b5a235473f3ff04566328",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-shadow-pipeline-integration",
+    "docs/demos/assets/canonical-lab-C1FaueBf.js",
+    "docs/demos/assets/index-ChrQUPBY.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/shadow-architectures-CnBoOeHY.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/canonical-lab-C1FaueBf.js",
+    "docs/demos/assets/index-ChrQUPBY.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/shadow-architectures-CnBoOeHY.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "publishedBundleHash": "sha256:d699277a6a39286852d57bb49ddd588878de201cf3c6dbbee00d11cfe292aafe",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

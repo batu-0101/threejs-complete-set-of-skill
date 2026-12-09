@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-tower-ship-sculptor",
+  "kind": "canonical-lab",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-object-sculptor/examples/webgpu-tower-ship-sculptor"
+  ],
+  "sourceHashInputs": [
+    "labs/runtime/aligned-readback.mjs",
+    "threejs-object-sculptor/examples/webgpu-tower-ship-sculptor"
+  ],
+  "browserEntry": "threejs-object-sculptor/examples/webgpu-tower-ship-sculptor/index.html",
+  "sourceHash": "sha256:23543812e0d47c905610422df3df9e6032244ef6db2c6664a2b82ad606137b3c",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-tower-ship-sculptor",
+    "docs/demos/assets/OrbitControls-BPue_ISR.js",
+    "docs/demos/assets/aligned-readback-XAnJComS.js",
+    "docs/demos/assets/index-CcmpFQ4w2.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/tower-ship-reference-D3qlgi5o.png"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/OrbitControls-BPue_ISR.js",
+    "docs/demos/assets/aligned-readback-XAnJComS.js",
+    "docs/demos/assets/index-CcmpFQ4w2.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/tower-ship-reference-D3qlgi5o.png"
+  ],
+  "publishedBundleHash": "sha256:24a7b1cdb25296089f13e0b516c16219e49bc19aa87b6724e9b2ad9409cd6928",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

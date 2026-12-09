@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "labId": "structured-ash-growth",
+  "classification": "inspected-runtime-evidence-preview",
+  "acceptanceStatus": "accepted",
+  "evidenceBundleId": "docs/visual-validation/structured-ash-growth/bundle",
+  "canonicalSource": [
+    "threejs-procedural-vegetation/examples/structured-ash-growth"
+  ],
+  "canonicalSourceHash": "sha256:1ecd4ae09ca0243df7e0406982ed0b0329554bdebe1823896b481dcb8fe37a40",
+  "threeRevision": "0.185.1",
+  "runtime": {
+    "isWebGPUBackend": true,
+    "adapterClass": "hardware",
+    "automationSurface": "playwright-headless-chromium"
+  },
+  "claimVerdicts": {
+    "visualCorrectness": "PASS",
+    "mechanismCorrectness": "PASS",
+    "performanceCompliance": "NOT_CLAIMED",
+    "gpuAttribution": "NOT_CLAIMED",
+    "lifecycleStability": "PASS",
+    "visualError": "PASS"
+  },
+  "primaryImage": "final.design.png",
+  "primaryImageLabel": "final design",
+  "images": [
+    {
+      "file": "final.design.png",
+      "meaning": "final design",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:27f59a971e8ed20ce88301b7bee674f2b078ed05e262b380ba464707597ece3c",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "no-post.design.png",
+      "meaning": "no-post design",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:8bf443f5762c94b32a33fc00b55f5e7b03e1f6e0a5f5f0d647fb044bc45a277f",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "diagnostics.mosaic.png",
+      "meaning": "diagnostics mosaic",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:dfca4241ba07e15a6a9fefa58726420f075e6afd433d2fd7049543601bcfc21b",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "camera.near.png",
+      "meaning": "camera near",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:aaaa21a862ef18851722542720e302516283102e3dfc68b67938a1d7d59f9a74",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "camera.design.png",
+      "meaning": "camera design",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:27f59a971e8ed20ce88301b7bee674f2b078ed05e262b380ba464707597ece3c",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "camera.far.png",
+      "meaning": "camera far",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:09e0bbd47b331d5baeb7dd4b8081f89f0e44106feee42114c5cb5ce7ed9001d9",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "seed-0001.final.png",
+      "meaning": "seed-0001 final",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:aaaa21a862ef18851722542720e302516283102e3dfc68b67938a1d7d59f9a74",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "seed-9e3779b9.final.png",
+      "meaning": "seed-9e3779b9 final",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:f68002316668305abee54df52cb189c6bb9bd21ea8f4ac6397cf99d75fd300f6",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "temporal.t000.png",
+      "meaning": "temporal t000",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:14bc68b34d55a1d45c7c2e50b236a01f65fbce00ec1cb1d5c6acf798abdc9cbc",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "temporal.t001.png",
+      "meaning": "temporal t001",
+      "classification": "promoted-release-capture",
+      "outputSha256": "sha256:e2e8c5781ee2f850c6059a7ff4b50cfe3f06183c608dc4b7e567af06f07ec169",
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "limitations": [
+    "Performance and GPU attribution remain NOT_CLAIMED without named-hardware timestamps.",
+    "Evidence captures were produced from the live lab browserEntry demo surface."
+  ]
+}

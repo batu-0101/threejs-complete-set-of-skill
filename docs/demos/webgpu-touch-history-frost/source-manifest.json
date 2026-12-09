@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-touch-history-frost",
+  "kind": "canonical-lab",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost/frost-surface-effect.js",
+    "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost/frost-webgpu-lab.js",
+    "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost/route-wrapper.js",
+    "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost/main.js",
+    "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost/index.html"
+  ],
+  "sourceHashInputs": [
+    "labs/runtime/lifecycle-profile.mjs",
+    "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost"
+  ],
+  "browserEntry": "threejs-dynamic-surface-effects/examples/webgpu-touch-history-frost/index.html",
+  "sourceHash": "sha256:cf45abc35d5dd9f1c5b5f180e1c57de0a44fdbcd281126dd53121a31f3af2ac3",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-touch-history-frost",
+    "docs/demos/assets/frost-surface-effect-DC3Wu82M.js",
+    "docs/demos/assets/index-BNdE34b8.js",
+    "docs/demos/assets/lifecycle-profile-CbPBnctU.js",
+    "docs/demos/assets/main-pPOLtyEv.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/physical-observer-D7GsB6KH.js",
+    "docs/demos/assets/preload-helper-DYl5dUZ5.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/frost-surface-effect-DC3Wu82M.js",
+    "docs/demos/assets/index-BNdE34b8.js",
+    "docs/demos/assets/lifecycle-profile-CbPBnctU.js",
+    "docs/demos/assets/main-pPOLtyEv.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/physical-observer-D7GsB6KH.js",
+    "docs/demos/assets/preload-helper-DYl5dUZ5.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:4c7a8b64d18cb9640fc08b0436e68490ae4d3201d61ef1e3e8cd293f0846714e",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

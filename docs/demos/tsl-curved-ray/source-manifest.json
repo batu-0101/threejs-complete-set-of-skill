@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "labId": "tsl-curved-ray",
+  "kind": "canonical-lab",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-black-holes-and-space-effects/examples/tsl-curved-ray"
+  ],
+  "sourceHashInputs": [
+    "threejs-black-holes-and-space-effects/examples/tsl-curved-ray"
+  ],
+  "browserEntry": "threejs-black-holes-and-space-effects/examples/tsl-curved-ray/index.html",
+  "sourceHash": "sha256:c0bee8cf5535d232c7af888c5ef3a7313b27afc656742ed271a5a49c36c780c2",
+  "publishedHashInputs": [
+    "docs/demos/tsl-curved-ray",
+    "docs/demos/assets/BloomNode-B7VcMtwE.js",
+    "docs/demos/assets/index-Bcd1Fs_H.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/space-transfer-stage-BRldC5yw.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/BloomNode-B7VcMtwE.js",
+    "docs/demos/assets/index-Bcd1Fs_H.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/space-transfer-stage-BRldC5yw.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:a7c22dceebb8c8db20532be85ba587e94a42f6d2e7cae659236da79f8aa465d5",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

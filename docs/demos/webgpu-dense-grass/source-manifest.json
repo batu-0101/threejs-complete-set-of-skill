@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-dense-grass",
+  "kind": "canonical-lab",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-procedural-vegetation/examples/webgpu-dense-grass"
+  ],
+  "sourceHashInputs": [
+    "labs/runtime/strict-lab-controller.mjs",
+    "labs/runtime/webgpu-device-identity.mjs",
+    "threejs-procedural-vegetation/assets/generated-variants/meadow-density-a.png",
+    "threejs-procedural-vegetation/assets/generated-variants/meadow-density-b.png",
+    "threejs-procedural-vegetation/assets/generated-variants/meadow-density-c.png",
+    "threejs-procedural-vegetation/examples/webgpu-dense-grass"
+  ],
+  "browserEntry": "threejs-procedural-vegetation/examples/webgpu-dense-grass/index.html",
+  "sourceHash": "sha256:588a351cf985a1cbc55b7192354f2e1b61572d70c61ad41b408c73888b017fc6",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-dense-grass",
+    "docs/demos/assets/dense-grass-system-CmVTxhFW.js",
+    "docs/demos/assets/index-XlzGZ9kW.js",
+    "docs/demos/assets/lab.manifest-D4PRl0tp.json",
+    "docs/demos/assets/meadow-density-a-Bi7C7Dbi.png",
+    "docs/demos/assets/meadow-density-b-hrBezR3V.png",
+    "docs/demos/assets/meadow-density-c-CeRqOKOn.png",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/strict-lab-controller-DNVc3YrR.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/dense-grass-system-CmVTxhFW.js",
+    "docs/demos/assets/index-XlzGZ9kW.js",
+    "docs/demos/assets/lab.manifest-D4PRl0tp.json",
+    "docs/demos/assets/meadow-density-a-Bi7C7Dbi.png",
+    "docs/demos/assets/meadow-density-b-hrBezR3V.png",
+    "docs/demos/assets/meadow-density-c-CeRqOKOn.png",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/strict-lab-controller-DNVc3YrR.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "publishedBundleHash": "sha256:3a3a004cf54667600c86c7b7ac55646dc930e925d0ea662b583371f2cd7eaae5",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

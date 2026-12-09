@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "labId": "integration-precipitation-image-pipeline",
+  "kind": "integration-demo",
+  "status": "incomplete",
+  "canonicalSource": [
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/precipitation-image-pipeline-integration.js",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/browser-host.js",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/route-state.mjs",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/main.js",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/index.html",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/validate-integration.mjs",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/test-mutations.mjs",
+    "README.md"
+  ],
+  "sourceHashInputs": [
+    "labs/runtime/webgpu-device-identity.mjs",
+    "README.md",
+    "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline",
+    "threejs-rain-snow-and-wet-surfaces/examples/webgpu-rain-snow-and-wet-surfaces/precipitation-system.js",
+    "threejs-rain-snow-and-wet-surfaces/examples/webgpu-rain-snow-and-wet-surfaces/weather-webgpu-lab.js"
+  ],
+  "browserEntry": "threejs-rain-snow-and-wet-surfaces/examples/integration-precipitation-image-pipeline/index.html",
+  "sourceHash": "sha256:f99da0788cb6a9099450518afc43a77dc027c1ba6c0c0ada54b5f7ea4c5caf32",
+  "publishedHashInputs": [
+    "docs/demos/integration-precipitation-image-pipeline",
+    "docs/demos/assets/index-CeCbRQns.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/precipitation-system-CxUv8UiU.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/weather-webgpu-lab-BuJ9tIWO.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/index-CeCbRQns.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/precipitation-system-CxUv8UiU.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/weather-webgpu-lab-BuJ9tIWO.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "publishedBundleHash": "sha256:6bab47848bddcaa89fa766b288d8cc27eeaad1473c1e26e4e641245fe3124418",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": null
+}

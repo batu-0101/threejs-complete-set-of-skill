@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-node-gtao",
+  "kind": "canonical-lab",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-ambient-contact-shading/examples/webgpu-node-gtao"
+  ],
+  "sourceHashInputs": [
+    "threejs-ambient-contact-shading/examples/webgpu-node-gtao"
+  ],
+  "browserEntry": "threejs-ambient-contact-shading/examples/webgpu-node-gtao/index.html",
+  "sourceHash": "sha256:d151b7e9512ba31533653581a04ac7359ab067c8ae0963625f675ecdc4781455",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-node-gtao",
+    "docs/demos/assets/GTAONode-IHocvv2Q.js",
+    "docs/demos/assets/TRAANode-s2X8LMY_.js",
+    "docs/demos/assets/index-CkhiOcdU.js",
+    "docs/demos/assets/main-CKAxEvOE.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/GTAONode-IHocvv2Q.js",
+    "docs/demos/assets/TRAANode-s2X8LMY_.js",
+    "docs/demos/assets/index-CkhiOcdU.js",
+    "docs/demos/assets/main-CKAxEvOE.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:7fbd73ef0e48d0ee7e7da556ce06c24071e704535c206b0babf683a01d74f311",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

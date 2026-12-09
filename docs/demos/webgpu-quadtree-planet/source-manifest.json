@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-quadtree-planet",
+  "kind": "canonical-lab",
+  "status": "incomplete",
+  "canonicalSource": [
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/browser-lab.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/planet-fields.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/planet-field-atlas.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/patch-compute.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/integration-adapter.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/route-contract.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/planet-tiers.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/planet-mesh.js",
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet/planet-quadtree.js"
+  ],
+  "sourceHashInputs": [
+    "threejs-procedural-planets/examples/webgpu-quadtree-planet"
+  ],
+  "browserEntry": "threejs-procedural-planets/examples/webgpu-quadtree-planet/index.html",
+  "sourceHash": "sha256:4928ca7a78df196ce1a15165473dff8498bd7b4d2d3a8258b602370dde998fe9",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-quadtree-planet",
+    "docs/demos/assets/index-CkEl-Kyq.js",
+    "docs/demos/assets/integration-adapter-GS_XK2C2.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/index-CkEl-Kyq.js",
+    "docs/demos/assets/integration-adapter-GS_XK2C2.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:2440151ab21452c673260f1594d5fdb4f0f94e85b01fafaeae6c3d1babdda7a8",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "correctness"
+}

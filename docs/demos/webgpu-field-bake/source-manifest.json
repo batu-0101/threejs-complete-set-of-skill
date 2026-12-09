@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-field-bake",
+  "kind": "canonical-lab",
+  "status": "incomplete",
+  "canonicalSource": [
+    "threejs-procedural-fields/examples/webgpu-field-bake",
+    "threejs-procedural-fields/examples/webgpu-field-bake/field-constants.mjs",
+    "threejs-procedural-fields/examples/webgpu-field-bake/field-bundle.mjs",
+    "threejs-procedural-fields/examples/webgpu-field-bake/field-bake.mjs",
+    "threejs-procedural-fields/examples/webgpu-field-bake/browser-app.js"
+  ],
+  "sourceHashInputs": [
+    "threejs-procedural-fields/assets/generated-variants/manifest.json",
+    "threejs-procedural-fields/examples/webgpu-field-bake"
+  ],
+  "browserEntry": "threejs-procedural-fields/examples/webgpu-field-bake/index.html",
+  "sourceHash": "sha256:015f3e41078f1c643c314785c9c8cb6a54091805c1f6ce8646f17b1b54fd93f6",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-field-bake",
+    "docs/demos/assets/biome-field-a-R50xQW_s.png",
+    "docs/demos/assets/biome-field-b-DSx0H3Jp.png",
+    "docs/demos/assets/biome-field-c-BZ_lWbL6.png",
+    "docs/demos/assets/field-bake-DwuzVV-H.js",
+    "docs/demos/assets/index-Dl9fBqXE.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/biome-field-a-R50xQW_s.png",
+    "docs/demos/assets/biome-field-b-DSx0H3Jp.png",
+    "docs/demos/assets/biome-field-c-BZ_lWbL6.png",
+    "docs/demos/assets/field-bake-DwuzVV-H.js",
+    "docs/demos/assets/index-Dl9fBqXE.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:1399d94f24312362dda179e990f43579cab26380dd92e13d90a0d0760442206d",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": null
+}

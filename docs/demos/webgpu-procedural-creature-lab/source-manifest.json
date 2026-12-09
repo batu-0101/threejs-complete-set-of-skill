@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-procedural-creature-lab",
+  "kind": "canonical-lab",
+  "status": "accepted",
+  "canonicalSource": [
+    "threejs-procedural-creatures/examples/webgpu-procedural-creature-lab"
+  ],
+  "sourceHashInputs": [
+    "threejs-procedural-creatures/examples/webgpu-procedural-creature-lab"
+  ],
+  "browserEntry": "threejs-procedural-creatures/examples/webgpu-procedural-creature-lab/index.html",
+  "sourceHash": "sha256:66a3fc6e27a7e6499d3a360ff4b9cf1c66de0275b5d5aa083b218f11af08f6c8",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-procedural-creature-lab",
+    "docs/demos/assets/biped.surface-HbTvx8TV.bin",
+    "docs/demos/assets/biped.surface-x1sNmTgv.json",
+    "docs/demos/assets/flyer.surface-B6EVSxRJ.json",
+    "docs/demos/assets/flyer.surface-C42VUusq.bin",
+    "docs/demos/assets/hexapod.surface-Bf9ecfJC.json",
+    "docs/demos/assets/hexapod.surface-Btz742Ic.bin",
+    "docs/demos/assets/hopper.surface-Be6hX9D1.json",
+    "docs/demos/assets/hopper.surface-DyxQjmj5.bin",
+    "docs/demos/assets/index-CPFIlauP.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/pose-storage-DshYPy6_.js",
+    "docs/demos/assets/quadruped.surface-C3celXol.bin",
+    "docs/demos/assets/quadruped.surface-Cobw5zTd.json",
+    "docs/demos/assets/swimmer.surface-DKo9OSt6.bin",
+    "docs/demos/assets/swimmer.surface-ejhzlFUE.json",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/biped.surface-HbTvx8TV.bin",
+    "docs/demos/assets/biped.surface-x1sNmTgv.json",
+    "docs/demos/assets/flyer.surface-B6EVSxRJ.json",
+    "docs/demos/assets/flyer.surface-C42VUusq.bin",
+    "docs/demos/assets/hexapod.surface-Bf9ecfJC.json",
+    "docs/demos/assets/hexapod.surface-Btz742Ic.bin",
+    "docs/demos/assets/hopper.surface-Be6hX9D1.json",
+    "docs/demos/assets/hopper.surface-DyxQjmj5.bin",
+    "docs/demos/assets/index-CPFIlauP.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/pose-storage-DshYPy6_.js",
+    "docs/demos/assets/quadruped.surface-C3celXol.bin",
+    "docs/demos/assets/quadruped.surface-Cobw5zTd.json",
+    "docs/demos/assets/swimmer.surface-DKo9OSt6.bin",
+    "docs/demos/assets/swimmer.surface-ejhzlFUE.json",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js"
+  ],
+  "publishedBundleHash": "sha256:f0a543466eea4e04498c1fec434cb712edd62efdc9e09a4522060b4f48046a55",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": "bundle"
+}

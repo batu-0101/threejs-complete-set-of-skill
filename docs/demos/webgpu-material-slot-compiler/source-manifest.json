@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "labId": "webgpu-material-slot-compiler",
+  "kind": "canonical-lab",
+  "status": "incomplete",
+  "canonicalSource": [
+    "threejs-procedural-buildings-and-cities/examples/webgpu-material-slot-compiler"
+  ],
+  "sourceHashInputs": [
+    "labs/runtime/webgpu-device-identity.mjs",
+    "threejs-procedural-buildings-and-cities/examples/webgpu-material-slot-compiler"
+  ],
+  "browserEntry": "threejs-procedural-buildings-and-cities/examples/webgpu-material-slot-compiler/index.html",
+  "sourceHash": "sha256:dd6b7dfc24b0553b4562b465dcfd3dcf5a10c6741d76da60e2f70ceb8355e500",
+  "publishedHashInputs": [
+    "docs/demos/webgpu-material-slot-compiler",
+    "docs/demos/assets/compiler-CCDJScob.js",
+    "docs/demos/assets/index-DTGpFjif.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "emittedAssetDependencies": [
+    "docs/demos/assets/compiler-CCDJScob.js",
+    "docs/demos/assets/index-DTGpFjif.js",
+    "docs/demos/assets/modulepreload-polyfill-Dezn_h7o.js",
+    "docs/demos/assets/three.tsl--5AYqKVA.js",
+    "docs/demos/assets/three.webgpu-Dss1ekdK.js",
+    "docs/demos/assets/webgpu-device-identity-uNUcs3Wh.js"
+  ],
+  "publishedBundleHash": "sha256:b6bf4a1f70f05ab578fa3e5cdfa85a89afa0848be5b2bd07222c96f435fb6bfc",
+  "threeRevision": "0.185.1",
+  "buildRevision": "sha256:b951f17018466135b2d841a246127bf96c7f617f6274e73736ec257a7293369f",
+  "evidenceBundleId": null
+}
